@@ -79,7 +79,7 @@ Aplikasi ini telah berhasil mengimplementasikan semua fitur yang disyaratkan dal
 ### Langkah-langkah Menjalankan Lokal
 1.  **Clone *repository*:**
     ```bash
-    git clone [https://repository.stiesia.ac.id/](https://repository.stiesia.ac.id/)
+    git clone https://github.com/AriantiKartika/weather-dashboard.git
     cd weather-dashboard-app
     ```
 2.  **Sisipkan API Key:** Buka `script.js` dan pastikan `API_KEY` telah diisi dengan kunci aktif Anda.
