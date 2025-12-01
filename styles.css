@@ -1,0 +1,364 @@
+/* --- CSS VARIABLES FOR THEMEING --- */
+:root {
+    /* Light Theme Defaults */
+    --primary-color: #007bff;
+    --text-color: #333;
+    --background-color: #f4f7f6;
+    --card-bg: #ffffff;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+    --border-color: #e0e0e0;
+}
+
+body.dark-theme {
+    /* Dark Theme Overrides */
+    --primary-color: #1a75ff;
+    --text-color: #f0f0f0;
+    --background-color: #1a1a1a;
+    --card-bg: #2c2c2c;
+    --shadow-color: rgba(255, 255, 255, 0.1);
+    --border-color: #444;
+}
+
+/* --- GLOBAL STYLES --- */
+body {
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+#app-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* --- HEADER AND CONTROLS --- */
+.control-panel {
+    padding: 15px 0;
+    border-bottom: 2px solid var(--border-color);
+    margin-bottom: 20px;
+}
+
+.header-main-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+/* Tombol di Header (termasuk Save Favorite) */
+.interactive-controls button, .search-section button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: var(--primary-color);
+    color: white;
+    margin-left: 10px;
+    transition: background-color 0.3s;
+}
+
+.interactive-controls button:hover, .search-section button:hover {
+    background-color: var(--primary-color);
+    filter: brightness(1.2);
+}
+
+/* --- SEARCH SECTION --- */
+.search-section {
+    margin-bottom: 30px;
+    padding: 20px;
+    background: var(--card-bg);
+    border-radius: 10px; 
+    box-shadow: 0 4px 15px var(--shadow-color); 
+}
+
+#searchForm {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+#favoriteCities {
+    padding-top: 5px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap; 
+    gap: 8px; 
+}
+
+#favoriteCities span {
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+#cityInput {
+    flex-grow: 1;
+    padding: 10px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background-color: var(--card-bg);
+    color: var(--text-color);
+}
+
+/* --- LOADING & STATUS --- */
+.loading-state {
+    padding: 10px;
+    color: var(--primary-color);
+    font-style: italic;
+}
+
+.status-message {
+    margin-top: 10px;
+}
+
+.status-message .error {
+    color: #dc3545;
+    background: #f8d7da;
+    padding: 8px;
+    border-radius: 5px;
+}
+
+/* --- WIDGETS AND CARDS --- */
+.widget {
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px var(--shadow-color);
+    margin-bottom: 20px;
+}
+
+/* === CURRENT WEATHER CARD (OPTIMIZED LAYOUT) === */
+.current-weather-card {
+    display: flex;
+    flex-direction: column; 
+    gap: 20px; 
+    padding: 30px;
+}
+
+/* Menata Judul dan Timestamp */
+#currentWeather h2 {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+/* --- MAIN INFO (3-COLUMN GRID: TEMP | CHART | CONDITION) --- */
+.main-info {
+    display: grid; 
+    grid-template-columns: 1fr 1.5fr 1fr; /* Kolom 1: Suhu | Kolom 2: Grafik | Kolom 3: Kondisi */
+    align-items: center;
+    gap: 15px; 
+    border-bottom: 1px solid var(--border-color); 
+    padding-bottom: 20px;
+}
+
+.temp-display {
+    font-size: 5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+/* KONTEN GRAFIK (Kolom Tengah) */
+#realtimeChartContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+#tempTrendChart {
+    width: 100%;
+    height: 60px; 
+    display: flex;
+    align-items: flex-end;
+    border-left: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    margin-top: 5px;
+}
+
+.chart-point {
+    width: 10%; 
+    background-color: var(--primary-color);
+    transition: height 0.5s;
+    position: relative;
+    margin: 0 1px;
+    opacity: 0.7;
+}
+
+.chart-point:hover {
+    opacity: 1;
+}
+
+
+.condition-display {
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    text-align: center;
+    font-size: 1.2rem;
+}
+
+#weatherIcon {
+    font-size: 4rem;
+    margin-bottom: 10px;
+    color: var(--primary-color);
+}
+
+.timestamp {
+    font-size: 0.8em; 
+    color: #666;
+    font-weight: normal;
+    margin-bottom: 5px; 
+}
+
+/* --- DETAIL INFO (FINAL 2-COLUMN GRID) --- */
+.detail-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    gap: 20px;
+    align-items: center;
+    padding-top: 10px;
+}
+
+/* ** PERBAIKAN FINAL UNTUK IKON DAN LABEL DETAIL ** */
+.detail-item {
+    text-align: center;
+    padding: 0 10px; 
+    font-size: 0.9em; 
+    font-weight: normal; 
+    color: #666; 
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    justify-content: center;
+    height: 60px; 
+    border-right: 1px solid var(--border-color); 
+}
+
+/* Styling untuk Ikon */
+.detail-item i {
+    font-size: 1.2em; 
+    color: var(--primary-color);
+    /* Dihapus margin-bottom: 5px; karena kita akan menargetkan detail-label */
+}
+
+/* Styling untuk Label (Humidity:, Wind Speed:) */
+.detail-item .detail-label {
+    font-size: 1em; /* Ukuran yang sama dengan detail-item */
+    font-weight: normal;
+    color: #666; /* Warna abu-abu yang konsisten */
+}
+
+/* Styling untuk Nilai (68%, 2.5 m/s) */
+.detail-item span {
+    display: block; 
+    font-size: 1.6em; 
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-top: 2px;
+}
+
+/* Hapus border kanan pada elemen terakhir (Wind Speed) */
+.detail-info > :last-child {
+    border-right: none;
+}
+/* ** END PERBAIKAN FINAL ** */
+
+
+/* === FORECAST SPECIFIC === */
+.forecast-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+}
+
+.forecast-card {
+    text-align: center;
+    padding: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--background-color);
+    transition: transform 0.2s;
+}
+
+.forecast-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary-color);
+}
+
+.forecast-day {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.forecast-temp {
+    font-size: 1.2rem;
+    color: var(--primary-color);
+    margin: 5px 0;
+}
+
+/* --- DYNAMIC COLORING --- */
+.temp-hot {
+    color: #ff5722; 
+    font-weight: bold;
+}
+
+.temp-cold {
+    color: #00bcd4; 
+    font-weight: bold;
+}
+
+/* --- BUTTON STATES (DI HEADER) --- */
+.danger-button {
+    background: #dc3545 !important;
+}
+
+.danger-button:hover {
+    background: #c82333 !important;
+}
+
+.favorite-button {
+    background: #28a745 !important;
+}
+
+.favorite-button:hover {
+    background: #1e7e34 !important;
+}
+
+/* --- AUTO-COMPLETE STYLING --- */
+.suggestions-dropdown {
+    position: absolute; 
+    width: calc(100% - 40px);
+    max-height: 150px;
+    overflow-y: auto;
+    border: 1px solid var(--border-color);
+    border-top: none;
+    background-color: var(--card-bg);
+    z-index: 10;
+    margin-top: -15px;
+    border-radius: 0 0 5px 5px;
+    box-shadow: 0 4px 6px var(--shadow-color);
+}
+
+.suggestion-item {
+    padding: 10px;
+    cursor: pointer;
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color 0.2s;
+}
+
+.suggestion-item:last-child {
+    border-bottom: none;
+}
+
+.suggestion-item:hover {
+    background-color: var(--background-color);
+}

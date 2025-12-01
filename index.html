@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather Dashboard - Arianti Kartika Dewi</title>
+    <link rel="stylesheet" href="styles.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="light-theme">
+
+    <div id="app-container">
+
+        <header class="control-panel">
+            
+            <div class="header-main-row"> 
+                <h1>Weather Dashboard Arianti</h1>
+                
+                <div class="interactive-controls">
+                    
+                    <button id="saveFavorite" class="favorite-button" title="Save/Unfavorite City"><i class="far fa-star"></i> Save Favorite</button>
+                    
+                    <button id="themeToggle" title="Toggle Dark/Light Mode">
+                        <i class="fas fa-moon"></i> Dark Mode
+                    </button>
+                    <button id="tempToggle" title="Toggle Celsius/Fahrenheit">
+                        <span id="tempUnit">°C / °F</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div id="loadingIndicator" class="loading-state" style="display:none;">
+                <i class="fas fa-spinner fa-spin"></i> Loading data...
+            </div>
+            
+            <div id="statusMessage" class="status-message"></div>
+
+        </header>
+        
+        <section class="search-section">
+            <form id="searchForm" autocomplete="off">
+                <input type="text" id="cityInput" placeholder="Search Weather by City Name..." required>
+                <button type="submit" id="searchButton"><i class="fas fa-search"></i> Search</button>
+                <button type="button" id="refreshButton" title="Manual Refresh"><i class="fas fa-sync-alt"></i></button>
+            </form>
+            
+            <div id="autocompleteSuggestions" class="suggestions-dropdown"></div>
+
+            <div id="favoriteCities">
+                <span style="font-size: small;">Favorite Cities: </span>
+            </div>
+        </section>
+
+        <main id="dashboard-content">
+            
+            <section id="currentWeather" class="widget current-weather-card">
+                
+                <h2>
+                    <span id="currentLocation">Your Location</span>
+                </h2>
+                
+                <div class="main-info">
+                    
+                    <div class="temp-display">
+                        <span id="currentTemp">--</span>
+                        <span class="unit-symbol">°C</span>
+                    </div>
+                    
+                    <div id="realtimeChartContainer">
+                        <p id="currentTimestamp" class="timestamp">Last Updated: -</p>
+                        <div id="tempTrendChart" class="chart-style"></div>
+                    </div>
+                    
+                    <div class="condition-display">
+                        <i id="weatherIcon" class="fas fa-question-circle"></i>
+                        <p id="weatherDescription">Loading...</p>
+                    </div>
+                </div>
+                
+                <div class="detail-info">
+                    <div class="detail-item">
+                        <i class="fas fa-tint"></i> 
+                        <span class="detail-label">Humidity:</span> 
+                        <span id="currentHumidity">--%</span>
+                    </div>
+                    
+                    <div class="detail-item">
+                        <i class="fas fa-wind"></i> 
+                        <span class="detail-label">Wind Speed:</span>
+                        <span id="currentWind">-- m/s</span>
+                    </div>
+                </div>
+            </section>
+
+            <section id="forecast" class="widget">
+                <h3>5-Day Forecast</h3>
+                <div id="forecastContainer" class="forecast-grid">
+                    <p style="text-align: center;">Fetching forecast data...</p>
+                </div>
+            </section>
+            
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
